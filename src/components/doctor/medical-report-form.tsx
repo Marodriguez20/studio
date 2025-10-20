@@ -17,8 +17,8 @@ export default function MedicalReportForm({ doctor, patients }: { doctor: Doctor
         // In a real app, this would be a server action
         console.log("Submitting medical report...");
         toast({
-            title: "Report Submitted",
-            description: "The medical report has been saved (mock).",
+            title: "Informe Enviado",
+            description: "El informe médico ha sido guardado (simulación).",
         });
         event.currentTarget.reset();
     };
@@ -26,17 +26,17 @@ export default function MedicalReportForm({ doctor, patients }: { doctor: Doctor
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Create New Medical Report</CardTitle>
-        <CardDescription>Fill out the details below to generate a new report.</CardDescription>
+        <CardTitle>Crear Nuevo Informe Médico</CardTitle>
+        <CardDescription>Complete los detalles a continuación para generar un nuevo informe.</CardDescription>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="patient">Patient</Label>
+              <Label htmlFor="patient">Paciente</Label>
               <Select name="patientId" required>
                 <SelectTrigger id="patient">
-                  <SelectValue placeholder="Select a patient" />
+                  <SelectValue placeholder="Seleccione un paciente" />
                 </SelectTrigger>
                 <SelectContent>
                     {patients.map(p => (
@@ -46,20 +46,20 @@ export default function MedicalReportForm({ doctor, patients }: { doctor: Doctor
               </Select>
             </div>
             <div className="space-y-2">
-                <Label htmlFor="date">Date</Label>
+                <Label htmlFor="date">Fecha</Label>
                 <Input id="date" name="date" type="date" defaultValue={new Date().toISOString().split('T')[0]} required />
             </div>
           </div>
           <div className="space-y-2">
-            <Label htmlFor="title">Report Title</Label>
-            <Input id="title" name="title" placeholder="e.g., Annual Check-up Summary" required />
+            <Label htmlFor="title">Título del Informe</Label>
+            <Input id="title" name="title" placeholder="p. ej., Resumen del Chequeo Anual" required />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="summary">Summary</Label>
-            <Textarea id="summary" name="summary" placeholder="Enter patient summary, diagnosis, and treatment plan..." className="min-h-[200px]" required />
+            <Label htmlFor="summary">Resumen</Label>
+            <Textarea id="summary" name="summary" placeholder="Ingrese el resumen del paciente, diagnóstico y plan de tratamiento..." className="min-h-[200px]" required />
           </div>
           <div className="flex justify-end pt-4">
-            <Button type="submit">Save Report</Button>
+            <Button type="submit">Guardar Informe</Button>
           </div>
         </form>
       </CardContent>

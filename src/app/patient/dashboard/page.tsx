@@ -19,12 +19,12 @@ export default function PatientDashboardPage() {
 
     const appointments = appointmentsData.map(apt => {
         const doctor = findUserById(apt.doctorId);
-        return { ...apt, doctorName: doctor?.name || 'Unknown Doctor' };
+        return { ...apt, doctorName: doctor?.name || 'Médico Desconocido' };
     });
 
     const reports = reportsData.map(report => {
         const doctor = findUserById(report.doctorId);
-        return { ...report, doctorName: doctor?.name || 'Unknown Doctor' };
+        return { ...report, doctorName: doctor?.name || 'Médico Desconocido' };
     });
 
     return <PatientDashboardClientPage patient={patient} appointments={appointments} reports={reports} />;

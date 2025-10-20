@@ -8,7 +8,7 @@ import ChatbotWidget from '@/components/chatbot/chatbot-widget';
 
 export const metadata: Metadata = {
   title: 'MediReact',
-  description: 'A modern solution for patient and doctor management.',
+  description: 'Una solución moderna para la gestión de pacientes y médicos.',
 };
 
 export default function RootLayout({
@@ -17,7 +17,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="es" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

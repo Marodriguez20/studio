@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import type { Appointment } from "@/lib/definitions";
 import { Badge } from "@/components/ui/badge";
 import { format } from "date-fns";
+import { es } from 'date-fns/locale';
 
 type AppointmentsManagementProps = {
   appointments: (Appointment & { patientName: string })[];
@@ -30,35 +31,35 @@ export default function AppointmentsManagement({ appointments }: AppointmentsMan
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Date</TableHead>
-              <TableHead>Time</TableHead>
-              <TableHead>Patient</TableHead>
-              <TableHead>Reason</TableHead>
-              <TableHead className="text-right">Actions</TableHead>
+              <TableHead>Fecha</TableHead>
+              <TableHead>Hora</TableHead>
+              <TableHead>Paciente</TableHead>
+              <TableHead>Motivo</TableHead>
+              <TableHead className="text-right">Acciones</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {apts.length > 0 ? apts.map((apt) => (
               <TableRow key={apt.id}>
-                <TableCell>{format(new Date(apt.date), 'MMMM dd, yyyy')}</TableCell>
+                <TableCell>{format(new Date(apt.date), 'MMMM dd, yyyy', { locale: es })}</TableCell>
                 <TableCell>{apt.time}</TableCell>
                 <TableCell>{apt.patientName}</TableCell>
                 <TableCell className="max-w-xs truncate">{apt.reason}</TableCell>
                 <TableCell className="text-right">
                     {apt.status === 'scheduled' ? (
                         <div className="space-x-2">
-                            <Button variant="outline" size="sm" disabled>Reschedule</Button>
-                            <Button variant="destructive" size="sm" disabled>Cancel</Button>
+                            <Button variant="outline" size="sm" disabled>Reprogramar</Button>
+                            <Button variant="destructive" size="sm" disabled>Cancelar</Button>
                         </div>
                     ) : (
-                        <Badge variant="secondary">Completed</Badge>
+                        <Badge variant="secondary">Completada</Badge>
                     )}
                 </TableCell>
               </TableRow>
             )) : (
                  <TableRow>
                     <TableCell colSpan={5} className="text-center text-muted-foreground">
-                        No appointments found.
+                        No se encontraron citas.
                     </TableCell>
                 </TableRow>
             )}
@@ -70,8 +71,8 @@ export default function AppointmentsManagement({ appointments }: AppointmentsMan
 
   return (
     <div className="space-y-6">
-        {renderTable(scheduledAppointments, "Scheduled Appointments", "Manage your upcoming appointments.")}
-        {renderTable(completedAppointments, "Completed Appointments", "Review past appointments.")}
+        {renderTable(scheduledAppointments, "Citas Programadas", "Gestione sus próximas citas.")}
+        {renderTable(completedAppointments, "Citas Completadas", "Revise las citas pasadas.")}
     </div>
   );
 }

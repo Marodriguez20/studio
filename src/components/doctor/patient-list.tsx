@@ -15,20 +15,20 @@ export default function PatientList({ patients }: { patients: Patient[] }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Your Patients</CardTitle>
-        <CardDescription>A list of all patients you have consulted.</CardDescription>
+        <CardTitle>Sus Pacientes</CardTitle>
+        <CardDescription>Una lista de todos los pacientes que ha consultado.</CardDescription>
         <div className="pt-4">
-             <Input placeholder="Search patients..." />
+             <Input placeholder="Buscar pacientes..." />
         </div>
       </CardHeader>
       <CardContent>
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Name</TableHead>
-              <TableHead>Email</TableHead>
-              <TableHead>Phone</TableHead>
-              <TableHead>Date of Birth</TableHead>
+              <TableHead>Nombre</TableHead>
+              <TableHead>Correo Electrónico</TableHead>
+              <TableHead>Teléfono</TableHead>
+              <TableHead>Fecha de Nacimiento</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -42,7 +42,7 @@ export default function PatientList({ patients }: { patients: Patient[] }) {
             )) : (
                  <TableRow>
                     <TableCell colSpan={4} className="text-center text-muted-foreground">
-                        No patients found.
+                        No se encontraron pacientes.
                     </TableCell>
                 </TableRow>
             )}

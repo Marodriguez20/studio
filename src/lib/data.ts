@@ -3,39 +3,39 @@ import type { Patient, Doctor, Appointment, MedicalReport } from './definitions'
 export const mockUsers: (Patient | Doctor)[] = [
   {
     id: '1',
-    name: 'John Doe',
+    name: 'Juan Pérez',
     email: 'patient@test.com',
     role: 'patient',
     dateOfBirth: '1985-05-15',
     phone: '123-456-7890',
-    address: '123 Main St, Anytown, USA',
+    address: 'Calle Principal 123, Ciudad, País',
   },
   {
     id: '2',
-    name: 'Dr. Jane Smith',
+    name: 'Dra. Ana García',
     email: 'doctor@test.com',
     role: 'doctor',
-    specialty: 'Cardiology',
+    specialty: 'Cardiología',
     phone: '098-765-4321',
-    office: 'Suite 200, Medical Plaza',
+    office: 'Consultorio 200, Plaza Médica',
   },
   {
     id: '3',
-    name: 'Alice Johnson',
+    name: 'Alicia Johnson',
     email: 'alice@test.com',
     role: 'patient',
     dateOfBirth: '1992-11-20',
     phone: '555-123-4567',
-    address: '456 Oak Ave, Anytown, USA',
+    address: 'Avenida del Roble 456, Ciudad, País',
   },
    {
     id: '4',
-    name: 'Dr. Peter Jones',
+    name: 'Dr. Pedro Jiménez',
     email: 'drjones@test.com',
     role: 'doctor',
-    specialty: 'Pediatrics',
+    specialty: 'Pediatría',
     phone: '555-987-6543',
-    office: 'Room 101, Childrens Wing',
+    office: 'Sala 101, Ala de Niños',
   },
 ];
 
@@ -46,7 +46,7 @@ export const mockAppointments: Appointment[] = [
     doctorId: '2',
     date: '2024-08-10',
     time: '10:00 AM',
-    reason: 'Annual check-up',
+    reason: 'Chequeo anual',
     status: 'scheduled',
   },
   {
@@ -55,7 +55,7 @@ export const mockAppointments: Appointment[] = [
     doctorId: '2',
     date: '2024-08-12',
     time: '02:30 PM',
-    reason: 'Follow-up consultation for heart palpitations.',
+    reason: 'Consulta de seguimiento por palpitaciones cardíacas.',
     status: 'scheduled',
   },
   {
@@ -64,7 +64,7 @@ export const mockAppointments: Appointment[] = [
     doctorId: '4',
     date: '2024-07-20',
     time: '11:00 AM',
-    reason: 'Kid\'s flu symptoms',
+    reason: 'Síntomas de gripe en el niño',
     status: 'completed',
   },
 ];
@@ -76,8 +76,8 @@ export const mockMedicalReports: MedicalReport[] = [
         doctorId: '4',
         appointmentId: 'apt3',
         date: '2024-07-20',
-        title: 'Consultation for Flu Symptoms',
-        summary: 'Patient presented with common flu symptoms. Recommended rest, hydration, and over-the-counter medication. Symptoms are expected to resolve within a week. No further follow-up required unless symptoms worsen.',
+        title: 'Consulta por Síntomas de Gripe',
+        summary: 'El paciente presentó síntomas comunes de gripe. Se recomendó reposo, hidratación y medicamentos de venta libre. Se espera que los síntomas se resuelvan en una semana. No se requiere seguimiento adicional a menos que los síntomas empeoren.',
     },
     {
         id: 'rep2',
@@ -85,8 +85,8 @@ export const mockMedicalReports: MedicalReport[] = [
         doctorId: '2',
         appointmentId: 'apt1',
         date: '2023-08-15',
-        title: 'Annual Physical Exam',
-        summary: 'Patient is in good general health. Blood pressure and cholesterol levels are within normal ranges. Discussed diet and exercise. Advised to continue with a healthy lifestyle. Next annual check-up scheduled in one year.',
+        title: 'Examen Físico Anual',
+        summary: 'El paciente goza de buena salud general. La presión arterial y los niveles de colesterol se encuentran dentro de los rangos normales. Se discutió la dieta y el ejercicio. Se aconsejó continuar con un estilo de vida saludable. Próximo chequeo anual programado en un año.',
     },
 ];
 

@@ -35,7 +35,7 @@ export async function login(prevState: AuthState, formData: FormData): Promise<A
 
   if (!validatedFields.success) {
     return {
-      message: 'Invalid email or password format.',
+      message: 'Formato de correo electrónico o contraseña no válido.',
       success: false,
     };
   }
@@ -44,7 +44,7 @@ export async function login(prevState: AuthState, formData: FormData): Promise<A
   const user = findUserByEmail(email);
 
   if (!user) {
-    return { message: 'Invalid credentials.', success: false };
+    return { message: 'Credenciales no válidas.', success: false };
   }
 
   // In a real app, you would compare a hashed password
@@ -62,7 +62,7 @@ export async function login(prevState: AuthState, formData: FormData): Promise<A
   redirect(redirectUrl);
 
   // This part is not reached due to redirect, but necessary for return type
-  return { message: 'Login successful!', success: true };
+  return { message: '¡Inicio de sesión exitoso!', success: true };
 }
 
 export async function register(prevState: AuthState, formData: FormData): Promise<AuthState> {
@@ -70,7 +70,7 @@ export async function register(prevState: AuthState, formData: FormData): Promis
 
     if (!validatedFields.success) {
         return {
-            message: 'Invalid registration data.',
+            message: 'Datos de registro no válidos.',
             success: false,
         };
     }
@@ -78,7 +78,7 @@ export async function register(prevState: AuthState, formData: FormData): Promis
     const { name, email, password, role } = validatedFields.data;
 
     if (findUserByEmail(email)) {
-        return { message: 'User with this email already exists.', success: false };
+        return { message: 'El usuario con este correo electrónico ya existe.', success: false };
     }
     
     const newUser: User = {
@@ -103,7 +103,7 @@ export async function register(prevState: AuthState, formData: FormData): Promis
     const redirectUrl = role === 'doctor' ? '/doctor/dashboard' : '/patient/dashboard';
     redirect(redirectUrl);
 
-    return { message: 'Registration successful!', success: true };
+    return { message: '¡Registro exitoso!', success: true };
 }
 
 export type AppointmentState = {
@@ -115,7 +115,7 @@ export async function bookAppointment(prevState: AppointmentState, formData: For
     const cookieStore = cookies();
     const userCookie = cookieStore.get('user');
     if (!userCookie) {
-        return { message: 'You must be logged in to book an appointment.', success: false };
+        return { message: 'Debes iniciar sesión para reservar una cita.', success: false };
     }
     const user: User = JSON.parse(userCookie.value);
     
@@ -123,7 +123,7 @@ export async function bookAppointment(prevState: AppointmentState, formData: For
 
     if (!validatedFields.success) {
         return {
-            message: 'Invalid appointment data.',
+            message: 'Datos de la cita no válidos.',
             success: false,
         };
     }
@@ -140,5 +140,5 @@ export async function bookAppointment(prevState: AppointmentState, formData: For
     
     redirect('/patient/dashboard');
 
-    return { message: 'Appointment booked successfully!', success: true };
+    return { message: '¡Cita reservada con éxito!', success: true };
 }

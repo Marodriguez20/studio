@@ -13,7 +13,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '../ui/dropdown-menu';
-import { LayoutDashboard, LogOut, Menu, User } from 'lucide-react';
+import { LayoutDashboard, LogOut, Menu } from 'lucide-react';
 import {
   Sheet,
   SheetContent,
@@ -31,8 +31,8 @@ export function Navbar() {
   };
   
   const navLinks = [
-    { href: '/', label: 'Home' },
-    { href: '/book-appointment', label: 'Book Appointment' },
+    { href: '/', label: 'Inicio' },
+    { href: '/book-appointment', label: 'Reservar Cita' },
   ];
 
   const renderNavLinks = () => (
@@ -78,22 +78,22 @@ export function Navbar() {
                 <DropdownMenuItem asChild>
                   <Link href={getDashboardHref()}>
                     <LayoutDashboard className="mr-2 h-4 w-4" />
-                    <span>Dashboard</span>
+                    <span>Panel</span>
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={logout}>
                   <LogOut className="mr-2 h-4 w-4" />
-                  <span>Log out</span>
+                  <span>Cerrar Sesión</span>
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
              <div className="hidden md:flex items-center gap-2">
                 <Button variant="ghost" asChild>
-                  <Link href="/login">Login</Link>
+                  <Link href="/login">Iniciar Sesión</Link>
                 </Button>
                 <Button asChild className="bg-accent hover:bg-accent/90 text-accent-foreground">
-                  <Link href="/register">Sign Up</Link>
+                  <Link href="/register">Registrarse</Link>
                 </Button>
              </div>
           )}
@@ -103,7 +103,7 @@ export function Navbar() {
               <SheetTrigger asChild>
                 <Button variant="outline" size="icon">
                   <Menu className="h-6 w-6" />
-                  <span className="sr-only">Open menu</span>
+                  <span className="sr-only">Abrir menú</span>
                 </Button>
               </SheetTrigger>
               <SheetContent side="right">
@@ -116,10 +116,10 @@ export function Navbar() {
                   {!isAuthenticated && !isLoading && (
                     <>
                       <Button variant="outline" className="w-full" asChild>
-                        <Link href="/login" onClick={() => setMobileMenuOpen(false)}>Login</Link>
+                        <Link href="/login" onClick={() => setMobileMenuOpen(false)}>Iniciar Sesión</Link>
                       </Button>
                       <Button className="w-full bg-accent hover:bg-accent/90 text-accent-foreground" asChild>
-                        <Link href="/register" onClick={() => setMobileMenuOpen(false)}>Sign Up</Link>
+                        <Link href="/register" onClick={() => setMobileMenuOpen(false)}>Registrarse</Link>
                       </Button>
                     </>
                   )}

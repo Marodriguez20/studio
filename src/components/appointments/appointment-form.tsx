@@ -17,6 +17,7 @@ import { useState } from 'react';
 import { Popover, PopoverContent, PopoverTrigger } from '../ui/popover';
 import { Calendar as CalendarIcon } from "lucide-react";
 import { format } from 'date-fns';
+import { es } from 'date-fns/locale';
 import { cn } from '@/lib/utils';
 
 function SubmitButton() {
@@ -24,7 +25,7 @@ function SubmitButton() {
   return (
     <Button type="submit" className="w-full bg-accent hover:bg-accent/90 text-accent-foreground" disabled={pending}>
       {pending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-      Confirm Booking
+      Confirmar Reserva
     </Button>
   );
 }
@@ -42,16 +43,16 @@ export function AppointmentForm({ doctors }: { doctors: Doctor[] }) {
   return (
     <Card className="w-full max-w-2xl mx-auto">
       <CardHeader>
-        <CardTitle className="text-2xl font-headline">Book an Appointment</CardTitle>
-        <CardDescription>Fill in the details below to schedule your visit.</CardDescription>
+        <CardTitle className="text-2xl font-headline">Reservar una Cita</CardTitle>
+        <CardDescription>Complete los detalles a continuación para programar su visita.</CardDescription>
       </CardHeader>
       <CardContent>
         <form action={dispatch} className="grid gap-6">
           <div className="grid gap-2">
-            <Label htmlFor="doctor">Doctor</Label>
+            <Label htmlFor="doctor">Médico</Label>
             <Select name="doctorId" required>
               <SelectTrigger id="doctor">
-                <SelectValue placeholder="Select a doctor" />
+                <SelectValue placeholder="Seleccione un médico" />
               </SelectTrigger>
               <SelectContent>
                 {doctors.map(doc => (
@@ -65,7 +66,7 @@ export function AppointmentForm({ doctors }: { doctors: Doctor[] }) {
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="grid gap-2">
-                <Label htmlFor="date">Date</Label>
+                <Label htmlFor="date">Fecha</Label>
                 <Popover>
                     <PopoverTrigger asChild>
                         <Button
@@ -76,7 +77,7 @@ export function AppointmentForm({ doctors }: { doctors: Doctor[] }) {
                         )}
                         >
                         <CalendarIcon className="mr-2 h-4 w-4" />
-                        {date ? format(date, "PPP") : <span>Pick a date</span>}
+                        {date ? format(date, "PPP", { locale: es }) : <span>Elige una fecha</span>}
                         </Button>
                     </PopoverTrigger>
                     <PopoverContent className="w-auto p-0">
@@ -86,16 +87,17 @@ export function AppointmentForm({ doctors }: { doctors: Doctor[] }) {
                         onSelect={setDate}
                         disabled={(date) => date < new Date() || date.getDay() === 0 || date.getDay() === 6}
                         initialFocus
+                        locale={es}
                         />
                     </PopoverContent>
                 </Popover>
                 <Input type="hidden" name="date" value={date ? format(date, "yyyy-MM-dd") : ""} />
             </div>
              <div className="grid gap-2">
-                <Label htmlFor="time">Time</Label>
+                <Label htmlFor="time">Hora</Label>
                 <Select name="time" required>
                 <SelectTrigger id="time">
-                    <SelectValue placeholder="Select a time slot" />
+                    <SelectValue placeholder="Seleccione un horario" />
                 </SelectTrigger>
                 <SelectContent>
                     {availableTimes.map(time => (
@@ -109,11 +111,11 @@ export function AppointmentForm({ doctors }: { doctors: Doctor[] }) {
           </div>
 
           <div className="grid gap-2">
-            <Label htmlFor="reason">Reason for Visit</Label>
+            <Label htmlFor="reason">Motivo de la Visita</Label>
             <Textarea
               id="reason"
               name="reason"
-              placeholder="Briefly describe the reason for your appointment..."
+              placeholder="Describa brevemente el motivo de su cita..."
               required
               className="min-h-[120px]"
             />
@@ -122,7 +124,7 @@ export function AppointmentForm({ doctors }: { doctors: Doctor[] }) {
           {state.message && !state.success && (
             <Alert variant="destructive">
               <AlertCircle className="h-4 w-4" />
-              <AlertTitle>Booking Failed</AlertTitle>
+              <AlertTitle>Error en la Reserva</AlertTitle>
               <AlertDescription>{state.message}</AlertDescription>
             </Alert>
           )}

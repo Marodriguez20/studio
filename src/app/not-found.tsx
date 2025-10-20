@@ -19,12 +19,12 @@ export default function NotFound() {
             />
         )}
       <h1 className="text-6xl font-bold font-headline text-primary">404</h1>
-      <h2 className="text-2xl font-semibold mt-4">Page Not Found</h2>
+      <h2 className="text-2xl font-semibold mt-4">Página No Encontrada</h2>
       <p className="text-muted-foreground mt-2">
-        Sorry, we couldn&apos;t find the page you&apos;re looking for.
+        Lo sentimos, no pudimos encontrar la página que estás buscando.
       </p>
       <Button asChild className="mt-6">
-        <Link href="/">Return to Home</Link>
+        <Link href="/">Volver al Inicio</Link>
       </Button>
     </div>
   )

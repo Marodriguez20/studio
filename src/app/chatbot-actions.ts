@@ -62,6 +62,6 @@ export async function chatbotAction(input: ChatbotActionInput): Promise<ChatbotA
 
     } catch (error) {
         console.error('Error in chatbotAction:', error);
-        return { answer: "I'm sorry, but I'm having trouble connecting to my brain right now. Please try again in a moment." };
+        return { answer: "Lo siento, pero estoy teniendo problemas para conectarme a mi cerebro en este momento. Por favor, inténtalo de nuevo en un momento." };
     }
 }

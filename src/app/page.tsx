@@ -13,20 +13,20 @@ const featureChatbotImage = PlaceHolderImages.find(p => p.id === 'feature-chatbo
 const features = [
   {
     icon: <BookUser className="h-10 w-10 text-primary" />,
-    title: 'Easy Appointment Booking',
-    description: 'Patients can easily find doctors and book appointments in a few clicks.',
+    title: 'Reserva de Citas Fácil',
+    description: 'Los pacientes pueden encontrar médicos y reservar citas fácilmente con unos pocos clics.',
     image: featureAppointmentImage
   },
   {
     icon: <FileText className="h-10 w-10 text-primary" />,
-    title: 'Centralized Medical Reports',
-    description: 'Doctors can generate and manage patient medical reports securely.',
+    title: 'Informes Médicos Centralizados',
+    description: 'Los médicos pueden generar y gestionar los informes médicos de los pacientes de forma segura.',
     image: featureReportsImage
   },
   {
     icon: <Bot className="h-10 w-10 text-primary" />,
-    title: 'AI-Powered Assistance',
-    description: 'Our chatbot helps you navigate the app and answers your questions 24/7.',
+    title: 'Asistencia con IA',
+    description: 'Nuestro chatbot te ayuda a navegar por la aplicación y responde a tus preguntas 24/7.',
     image: featureChatbotImage
   },
 ];
@@ -38,17 +38,17 @@ export default function Home() {
       <section className="relative w-full py-20 md:py-32 lg:py-40 bg-card">
         <div className="container mx-auto px-4 md:px-6 text-center">
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-foreground font-headline">
-            Revolutionizing Patient Care
+            Revolucionando la Atención al Paciente
           </h1>
           <p className="mt-4 max-w-2xl mx-auto text-lg md:text-xl text-muted-foreground">
-            MediReact provides a seamless connection between patients and doctors, making healthcare management simpler than ever.
+            MediReact proporciona una conexión perfecta entre pacientes y médicos, haciendo que la gestión de la salud sea más sencilla que nunca.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row justify-center gap-4">
             <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground">
-              <Link href="/book-appointment">Book an Appointment</Link>
+              <Link href="/book-appointment">Reservar una Cita</Link>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <Link href="/login">Access Your Dashboard</Link>
+              <Link href="/login">Acceder a su Panel</Link>
             </Button>
           </div>
         </div>
@@ -67,9 +67,9 @@ export default function Home() {
       <section className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4 md:px-6">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold font-headline">A New Standard in Healthcare</h2>
+            <h2 className="text-3xl md:text-4xl font-bold font-headline">Un Nuevo Estándar en la Atención Médica</h2>
             <p className="mt-3 max-w-xl mx-auto text-muted-foreground">
-              Explore the features that make MediReact the right choice for you.
+              Explore las características que hacen de MediReact la elección correcta para usted.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -107,40 +107,40 @@ export default function Home() {
         <div className="container mx-auto px-4 md:px-6">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-3xl md:text-4xl font-bold font-headline">For Patients & Doctors Alike</h2>
+              <h2 className="text-3xl md:text-4xl font-bold font-headline">Para Pacientes y Médicos por Igual</h2>
               <p className="mt-4 text-muted-foreground">
-                We've designed our platform to be intuitive and powerful for everyone in the healthcare journey.
+                Hemos diseñado nuestra plataforma para que sea intuitiva y potente para todos en el viaje de la atención médica.
               </p>
               <ul className="mt-6 space-y-4">
                 <li className="flex items-start">
                   <CheckCircle className="h-6 w-6 text-accent mt-1 mr-3 flex-shrink-0" />
                   <div>
-                    <h4 className="font-semibold">Secure Access</h4>
-                    <p className="text-sm text-muted-foreground">Role-based authentication ensures your data is safe and private.</p>
+                    <h4 className="font-semibold">Acceso Seguro</h4>
+                    <p className="text-sm text-muted-foreground">La autenticación basada en roles garantiza que sus datos estén seguros y privados.</p>
                   </div>
                 </li>
                 <li className="flex items-start">
                   <CheckCircle className="h-6 w-6 text-accent mt-1 mr-3 flex-shrink-0" />
                   <div>
-                    <h4 className="font-semibold">Personalized Dashboards</h4>
-                    <p className="text-sm text-muted-foreground">Get an at-a-glance overview of what matters most to you.</p>
+                    <h4 className="font-semibold">Paneles Personalizados</h4>
+                    <p className="text-sm text-muted-foreground">Obtenga una visión general de lo que más le importa.</p>
                   </div>
                 </li>
                 <li className="flex items-start">
                   <CheckCircle className="h-6 w-6 text-accent mt-1 mr-3 flex-shrink-0" />
                   <div>
-                    <h4 className="font-semibold">Efficient Workflow</h4>
-                    <p className="text-sm text-muted-foreground">Streamline appointment management and record-keeping.</p>
+                    <h4 className="font-semibold">Flujo de Trabajo Eficiente</h4>
+                    <p className="text-sm text-muted-foreground">Optimice la gestión de citas y el mantenimiento de registros.</p>
                   </div>
                 </li>
               </ul>
             </div>
             <div className="bg-primary/10 p-8 rounded-lg">
                 <div className="text-center">
-                    <p className="text-lg font-semibold text-primary-foreground/80">Ready to get started?</p>
-                    <p className="mt-2 text-muted-foreground">Join MediReact today and take control of your healthcare experience.</p>
+                    <p className="text-lg font-semibold text-primary-foreground/80">¿Listo para empezar?</p>
+                    <p className="mt-2 text-muted-foreground">Únase a MediReact hoy y tome el control de su experiencia de atención médica.</p>
                     <Button asChild size="lg" className="mt-6 bg-accent hover:bg-accent/90 text-accent-foreground">
-                        <Link href="/register">Sign Up Now</Link>
+                        <Link href="/register">Regístrese Ahora</Link>
                     </Button>
                 </div>
             </div>

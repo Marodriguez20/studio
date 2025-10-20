@@ -20,7 +20,7 @@ type Message = {
 export default function ChatbotWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
-    { id: 1, type: 'bot', text: "Hello! I'm MediBot. How can I help you today? You can ask me questions or ask me to help you navigate the site." }
+    { id: 1, type: 'bot', text: "¡Hola! Soy MediBot. ¿Cómo puedo ayudarte hoy? Puedes hacerme preguntas o pedirme que te ayude a navegar por el sitio." }
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -52,7 +52,7 @@ export default function ChatbotWidget() {
       const response = await chatbotAction({ query: input, user });
 
       if (response.page && response.page !== 'HomePage') {
-        const botMessage: Message = { id: Date.now() + 1, type: 'bot', text: response.reason ?? `Redirecting you to the ${response.page} page.` };
+        const botMessage: Message = { id: Date.now() + 1, type: 'bot', text: response.reason ?? `Redirigiendo a la página ${response.page}.` };
         setMessages(prev => [...prev, botMessage]);
         
         // Let user see the message before redirecting
@@ -68,12 +68,12 @@ export default function ChatbotWidget() {
         }, 1500);
 
       } else {
-        const botMessage: Message = { id: Date.now() + 1, type: 'bot', text: response.answer ?? "I'm not sure how to answer that." };
+        const botMessage: Message = { id: Date.now() + 1, type: 'bot', text: response.answer ?? "No estoy seguro de cómo responder a eso." };
         setMessages(prev => [...prev, botMessage]);
       }
 
     } catch (error) {
-      const errorMessage: Message = { id: Date.now() + 1, type: 'bot', text: 'Sorry, I encountered an error. Please try again.' };
+      const errorMessage: Message = { id: Date.now() + 1, type: 'bot', text: 'Lo siento, he encontrado un error. Por favor, inténtalo de nuevo.' };
       setMessages(prev => [...prev, errorMessage]);
       console.error("Chatbot error:", error);
     } finally {
@@ -86,7 +86,7 @@ export default function ChatbotWidget() {
       <div className={cn("fixed bottom-4 right-4 z-50 transition-transform duration-300 ease-in-out", isOpen ? "translate-x-[200%]" : "translate-x-0")}>
         <Button size="icon" className="rounded-full h-16 w-16 bg-accent shadow-lg" onClick={handleToggle}>
           <Bot className="h-8 w-8 text-accent-foreground" />
-          <span className="sr-only">Open Chat</span>
+          <span className="sr-only">Abrir Chat</span>
         </Button>
       </div>
 
@@ -99,7 +99,7 @@ export default function ChatbotWidget() {
               </div>
               <div>
                 <CardTitle className="font-headline">MediBot</CardTitle>
-                <CardDescription>AI Assistant</CardDescription>
+                <CardDescription>Asistente de IA</CardDescription>
               </div>
             </div>
             <Button variant="ghost" size="icon" onClick={handleToggle}>
@@ -147,12 +147,12 @@ export default function ChatbotWidget() {
               <Input
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Type a message..."
+                placeholder="Escribe un mensaje..."
                 disabled={isLoading}
               />
               <Button type="submit" size="icon" disabled={isLoading || !input.trim()}>
                 <Send className="h-4 w-4" />
-                <span className="sr-only">Send</span>
+                <span className="sr-only">Enviar</span>
               </Button>
             </form>
           </CardFooter>
