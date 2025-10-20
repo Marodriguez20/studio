@@ -1,3 +1,52 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero",
+      "description": "A calming and modern doctor's office or hospital hallway",
+      "imageUrl": "https://images.unsplash.com/photo-1631394148056-2818f52a4d73?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjbGluaWMlMjBoYWxsd2F5fGVufDB8fHx8MTc2MDk5NzYxNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "clinic hallway"
+    },
+    {
+      "id": "doctor1",
+      "description": "Portrait of a friendly female doctor",
+      "imageUrl": "https://images.unsplash.com/photo-1651008376811-b90baee60c1f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxkb2N0b3IlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjA5NTczMTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "doctor portrait"
+    },
+    {
+      "id": "doctor2",
+      "description": "Portrait of a friendly male doctor",
+      "imageUrl": "https://images.unsplash.com/photo-1612276529731-4b21494e6d71?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxkb2N0b3IlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjA5NTczMTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "doctor portrait"
+    },
+    {
+      "id": "patient1",
+      "description": "Portrait of a patient",
+      "imageUrl": "https://images.unsplash.com/photo-1521119989659-a83eee488004?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cGVyc29uJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzYwOTI3MjMwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "feature-appointment",
+      "description": "An image representing appointment booking, like a calendar and a clock",
+      "imageUrl": "https://images.unsplash.com/photo-1759064847168-0fa686acc0b8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y2FsZW5kYXIlMjBjbG9ja3xlbnwwfHx8fDE3NjA4ODgwMjB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "calendar clock"
+    },
+    {
+      "id": "feature-reports",
+      "description": "An image representing medical reports, like a clipboard with a chart",
+      "imageUrl": "https://images.unsplash.com/photo-1758691461530-b215ed4ede6a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bWVkaWNhbCUyMGNoYXJ0fGVufDB8fHx8MTc2MDg5MDUzN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "medical chart"
+    },
+    {
+      "id": "feature-chatbot",
+      "description": "An image representing an AI chatbot, like a robot or a chat bubble",
+      "imageUrl": "https://images.unsplash.com/photo-1534723328310-e82dad3ee43f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxyb2JvdCUyMGNoYXR8ZW58MHx8fHwxNzYwOTUxMjAwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "robot chat"
+    },
+    {
+      "id": "not-found",
+      "description": "A confused looking dog",
+      "imageUrl": "https://images.unsplash.com/photo-1670394984505-ff9bb8bb3729?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjb25mdXNlZCUyMGRvZ3xlbnwwfHx8fDE3NjA5NjMxNTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "confused dog"
+    }
+  ]
 }
