@@ -1,6 +1,7 @@
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { register, type AuthState } from '@/lib/actions';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -23,7 +24,7 @@ function SubmitButton() {
 
 export function RegisterForm() {
   const initialState: AuthState = { message: null, success: false };
-  const [state, dispatch] = useFormState(register, initialState);
+  const [state, dispatch] = useActionState(register, initialState);
 
   return (
     <Card className="w-full max-w-sm">

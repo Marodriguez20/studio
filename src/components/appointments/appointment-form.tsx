@@ -1,6 +1,7 @@
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { bookAppointment, type AppointmentState } from '@/lib/actions';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -35,7 +36,7 @@ const availableTimes = [
 
 export function AppointmentForm({ doctors }: { doctors: Doctor[] }) {
   const initialState: AppointmentState = { message: null, success: false };
-  const [state, dispatch] = useFormState(bookAppointment, initialState);
+  const [state, dispatch] = useActionState(bookAppointment, initialState);
   const [date, setDate] = useState<Date | undefined>();
 
   return (
